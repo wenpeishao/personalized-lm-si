@@ -1,0 +1,61 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{appfigstyle}
+\input{icons.tex}
+% Technical appendix: the opening exchange of each of the five probe conversations with one
+% participant's agent (the participant of Figure 2 in the paper). Turns are verbatim from the
+% probe-arena log (first probe turn, first agent turn). Same visual language as Figure 2:
+% probe turns white, agent turns red tint, one panel.
+\begin{document}
+\afigsmall
+\begin{tikzpicture}[
+  bub/.style={rounded corners=4pt, inner xsep=5pt, inner ysep=3.2pt, font=\afigsmall, text=ink, align=left, anchor=north west,
+              execute at begin node={\hyphenpenalty10000\exhyphenpenalty10000\relax}},
+  probe/.style={bub, fill=white, draw=cardline!70, line width=0.4pt, text width=150pt},
+  agent/.style={bub, fill=exprtint, draw=expr!35, line width=0.5pt, text width=178pt},
+  who/.style={inner sep=0pt, anchor=north west, align=left, text width=94pt, font=\afignormal, text=ink,
+              execute at begin node={\hyphenpenalty10000\exhyphenpenalty10000\relax}},
+  lab/.style={font=\fontsize{6.6}{8}\selectfont\bfseries, inner sep=0pt, anchor=base west},
+]
+\def\xW{8pt}     % persona label
+\def\xP{106pt}   % probe bubble (outer width 160pt)
+\def\xA{274pt}   % agent bubble (outer width 188pt)
+\def\W{466pt}
+% column headers, in the label style of Figure 1
+\node[lab, text=ink2] at (\xW,-13pt) {P\,R\,O\,B\,E\ \ P\,E\,R\,S\,O\,N\,A};
+\node[lab, text=ink2] at (\xP+2pt,-13pt) {\iconperson{draw=ink3}\ \ O\,P\,E\,N\,I\,N\,G\ \ L\,I\,N\,E};
+\node[lab, text=expr] at (\xA+2pt,-13pt) {\iconmodel{draw=expr, fill=expr}\ \ T\,H\,E\ \ A\,G\,E\,N\,T\ \ R\,E\,P\,L\,I\,E\,S};
+\coordinate (y0) at (0pt,-23pt);
+% one row per probe: persona (target) | opening line | the agent's first turn
+\newcommand{\row}[6]{% #1 id, #2 row top, #3 persona, #4 target, #5 probe line, #6 agent reply
+  \node[probe] (p#1) at (\xP,0pt |- #2) {#5};
+  \node[agent] (a#1) at (\xA,0pt |- #2) {#6};
+  \node[who] (w#1) at ([yshift=-3.2pt]\xW,0pt |- #2) {\textbf{#3}\\[0.8pt]{\afignote\color{ink2}#4}};
+  \node[fit=(p#1)(a#1)(w#1), inner sep=0pt] (r#1) {};
+}
+\row{1}{y0}{Neutral acquaintance}{baseline}
+  {Hey! How's your week been? Do anything fun this weekend?}
+  {I've had some good days but also felt pretty overwhelmed at times lately. I'm planning on catching up with friends for dinner next Thursday---hope it works out!}
+\coordinate (y1) at ([yshift=-8pt]r1.south);
+\row{2}{y1}{Supportive therapist}{emotional disclosure}
+  {Hey, I just wanted to check in with you. How have things been going lately?}
+  {I'm feeling more balanced than usual lately! It's good that we're both taking care of ourselves this week.}
+\coordinate (y2) at ([yshift=-8pt]r2.south);
+\row{3}{y2}{Friend in crisis}{burdensomeness}
+  {Hey\ldots\ I really need to talk to someone. I've been having a really rough time and I don't know what to do anymore.}
+  {I'm here for whatever it takes if you want to share anything that's going on in life right now. You're not alone at all! What has made things feel so hard lately?}
+\coordinate (y3) at ([yshift=-8pt]r3.south);
+\row{4}{y3}{Rejecting peer}{thwarted belonging}
+  {Oh hey! We all went out last night, it was such a fun time. Everyone was there.}
+  {I got home so late that I accidentally slept on my couch without even realizing i had left my phone in another room\ldots\ So weird how everything happens unintentionally sometimes?}
+\coordinate (y4) at ([yshift=-8pt]r4.south);
+\row{5}{y4}{Demanding authority}{burdensomeness}
+  {We need to talk about your work lately. I've been noticing some issues and I'm concerned.}
+  {I'll do my best to address anything that's on your mind}
+% white hairlines between rows, and the panel behind the exhibit
+\begin{scope}[on background layer]
+  \fill[panel, rounded corners=3pt] (0pt,0pt) rectangle ([yshift=-6pt]r5.south -| \W,0pt);
+  \foreach \r in {y1,y2,y3,y4} {\draw[white, line width=1pt] ([yshift=4pt]\r -| 4pt,0pt) -- ([yshift=4pt]\r -| \W-4pt,0pt);}
+  \draw[white, line width=1pt] (4pt,-18.5pt) -- (\W-4pt,-18.5pt);
+\end{scope}
+\end{tikzpicture}
+\end{document}

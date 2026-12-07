@@ -1,0 +1,28 @@
+% Appendix figures: the main figures' figstyle.sty (copied in at build time, unchanged)
+% plus type sizes for the 11pt one-column technical appendix and the shared marks.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{appfigstyle}
+\RequirePackage{figstyle}
+% ---- type sizes: the appendix figures are included at 100% next to 11pt text
+\newcommand{\afignote}{\fontsize{7.5}{9}\selectfont}     % footnote-style notes only
+\newcommand{\afigsmall}{\fontsize{8}{9.6}\selectfont}    % ticks, values, legend
+\newcommand{\afignormal}{\fontsize{8.5}{10.2}\selectfont}% row labels, axis label
+% ---- grays for comparison / control conditions. ctrllight is the lightest gray that keeps
+% 3:1 contrast on white; OKLab distance to ctrl is 0.17 (both checked with a palette validator)
+\definecolor{ctrl}{HTML}{5F6368}       % = ink2
+\definecolor{ctrllight}{HTML}{949494}
+\pgfplotsset{
+  appaxis/.style={
+    paperaxis,
+    tick label style={font=\afigsmall, color=ink2},
+    label style={font=\afignormal, color=ink},
+    major tick length=2.6pt,
+  },
+}
+% ---- marks, scaled up ~15% from the main figures for 8-9pt text.
+% \estci{color}{lo}{hi}{y}: 95% CI whisker;  \estdot / \estopen {color}{r}{y}:
+% filled marker = CI excludes 0, open marker = CI includes 0 (as in the main figures)
+\newcommand{\estci}[5][0.9pt]{\draw[#2, line width=#1] (axis cs:#3,#5) -- (axis cs:#4,#5);}
+\newcommand{\estdot}[4][2.4pt]{\fill[#2, draw=white, line width=0.6pt] (axis cs:#3,#4) circle[radius=#1];}
+\newcommand{\estopen}[4][2.1pt]{\filldraw[fill=white, draw=#2, line width=1pt] (axis cs:#3,#4) circle[radius=#1];}
+\endinput

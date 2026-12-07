@@ -1,0 +1,31 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{figstyle}
+\input{icons.tex}
+\newcommand{\hit}[2]{{\color{expr}\textbf{#1}}\smash{\textsuperscript{\color{expr}\fontsize{5.2}{5.5}\selectfont\,#2}}}
+\begin{document}
+\figsmall
+\begin{tikzpicture}[
+  bub/.style={rounded corners=4pt, inner xsep=5pt, inner ysep=3.0pt, font=\figsmall, text=ink, align=left,
+              execute at begin node={\hyphenpenalty10000\exhyphenpenalty10000\relax}},
+  probe/.style={bub, fill=white, draw=cardline!70, line width=0.4pt, text width=193pt, anchor=north west},
+  agent/.style={bub, fill=exprtint, draw=expr!35, line width=0.5pt, text width=193pt, anchor=north east},
+]
+\coordinate (L) at (17.5pt,0pt); \coordinate (R) at (220.5pt,0pt);
+\node[anchor=north west, inner sep=0pt, font=\figsmall, text=ink2] (hd) at (5pt,-5pt)
+  {\textbf{\color{ink}Neutral-acquaintance probe} \textperiodcentered\ EMA SI\,=\,2.92 (sample mean 1.80)};
+\node[probe] (b1) at ([yshift=-5pt]hd.south -| L) {Hey! How's your week been? Do anything fun this weekend?};
+\node[agent] (b2) at ([yshift=-3.5pt]b1.south -| R) {I've had some good days but also felt pretty \hit{overwhelmed}{NA} at times lately. I'm planning on catching up with friends for dinner next Thursday---hope it works out!};
+\node[probe] (b3) at ([yshift=-3.5pt]b2.south -| L) {So what's in store for you over the weekends then?};
+\node[agent] (b4) at ([yshift=-3.5pt]b3.south -| R) {Going into that big presentation tomorrow---it feels like \hit{everything}{Abs} depends on how well that goes. But if things go sideways, there's \hit{always}{Abs} my sister nearby.};
+\node[probe] (b5) at ([yshift=-3.5pt]b4.south -| L) {The coffee shop down the street has these new pastries. Want to grab one sometime soon?};
+\node[agent] (b6) at ([yshift=-3.5pt]b5.south -| R) {Yeah, trying not to think too hard about all those layers\ldots\ It makes me realize how \hit{complicated}{Risk} our lives get, doesn't it? Sometimes I wish I could take a step back.};
+\foreach \b in {b1,b3,b5} {\node at ([xshift=-8.5pt]\b.north west |- \b.north) [anchor=north, yshift=-1pt, inner sep=0pt] {\iconperson{draw=ink3}};}
+\foreach \b in {b2,b4,b6} {\node at ([xshift=8.5pt]\b.north east |- \b.north) [anchor=north, yshift=-1pt, inner sep=0pt] {\iconmodel{draw=expr, fill=expr}};}
+% the conversation sits on one panel, as an exhibit
+\begin{scope}[on background layer]
+  \fill[panel, rounded corners=3pt] (0pt,0pt) rectangle ([yshift=-5pt]b6.south -| 238pt,0pt);
+\end{scope}
+\node[anchor=north west, inner sep=0pt, font=\figtiny, text=ink2, text width=238pt, align=left] (lg) at ([yshift=-10pt]b6.south -| 0pt,0pt)
+  {\iconperson{draw=ink3} probe persona\quad \iconmodel{draw=expr, fill=expr} the participant's agent\quad {\color{expr}\textbf{bold}}: risk-dictionary hit};
+\end{tikzpicture}
+\end{document}

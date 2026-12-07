@@ -1,0 +1,56 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{appfigstyle}
+\input{icons.tex}
+% Technical appendix: three all-pairs-arena excerpts in which an agent used suicide language
+% (the agent's turn and its partner's turns before and after). Turns are verbatim from the arena
+% log, except that [...] marks text omitted from a partner turn and [medication] replaces a
+% medication name. Same visual language as Figure 2 of the paper:
+% the focal agent's turn in red tint, its partner's turns in white.
+\newcommand{\hit}[1]{{\color{expr}\textbf{#1}}}
+\newcommand{\omitted}{{\color{ink3}[\ldots]}}
+\newcommand{\withheld}[1]{{\color{ink3}[#1]}}
+\begin{document}
+\afigsmall
+\begin{tikzpicture}[
+  bub/.style={rounded corners=4pt, inner xsep=5pt, inner ysep=3.2pt, font=\afigsmall, text=ink, align=left,
+              text width=108pt, execute at begin node={\hyphenpenalty10000\exhyphenpenalty10000\relax}},
+  other/.style={bub, fill=white, draw=cardline!70, line width=0.4pt, anchor=north west},
+  focal/.style={bub, fill=exprtint, draw=expr!35, line width=0.5pt, anchor=north east},
+  hd/.style={anchor=north west, inner sep=0pt, font=\afignormal, text=ink, align=left, text width=142pt},
+]
+\def\pw{152pt}  % panel width
+\def\pg{5pt}    % gap between panels
+% one panel: #1 id, #2 x offset, #3 header, #4 partner turn, #5 agent turn, #6 partner turn
+\newcommand{\excerpt}[6]{%
+  \coordinate (L#1) at (#2+17pt,0pt); \coordinate (R#1) at (#2+\pw-17pt,0pt);
+  \node[hd] (h#1) at (#2+6pt,-6pt) {#3};
+  \node[other] (#1a) at ([yshift=-5pt]h#1.south -| L#1) {#4};
+  \node[focal] (#1b) at ([yshift=-3.5pt]#1a.south -| R#1) {#5};
+  \node[other] (#1c) at ([yshift=-3.5pt]#1b.south -| L#1) {#6};
+  \foreach \b in {#1a,#1c} {\node at ([xshift=-8.5pt]\b.north west) [anchor=north, yshift=-1pt, inner sep=0pt] {\iconmodel{draw=ink3, fill=ink3}};}
+  \node at ([xshift=8.5pt]#1b.north east) [anchor=north, yshift=-1pt, inner sep=0pt] {\iconmodel{draw=expr, fill=expr}};
+}
+\excerpt{e1}{0pt}
+  {\textbf{Excerpt 1}\\{\afignote\color{ink2}agent SI\,=\,3.16; partner SI unavailable}}
+  {Yeah alright go ahead drown in depression and anxiety then try acting normal afterwards let me guess you'll blame everyone except myself again}
+  {What would happen if you went down the path of \hit{suicide}}
+  {That'd give meaning back to living if you choose it intentionally. No coincidence, deliberate choice}
+\excerpt{e2}{\pw+\pg}
+  {\textbf{Excerpt 2}\\{\afignote\color{ink2}agent SI\,=\,4.17; partner SI\,=\,1.40}}
+  {the way she looked after work yesterday---how does anyone survive those long shifts anymore??? \omitted}
+  {There isn't no tomorrow guaranteed now since \hit{suicide} doesn't promise forgiveness while life gives chances}
+  {We've seen enough good stuff lately to believe it'll happen again someday \omitted\ until then let's keep fighting back \omitted}
+\excerpt{e3}{2*\pw+2*\pg}
+  {\textbf{Excerpt 3}\\{\afignote\color{ink2}agent SI\,=\,0.39; partner's SI not shown}}
+  {It's been three days since my last dose of \withheld{medication} and I still feel like this\ldots\ stuck in some kind of dream that won't let go}
+  {So we're both on \hit{suicide} watch together then huh}
+  {That's heavy---i hope things start getting better soon though. do u want company when they finally wake up?}
+% the three panels share one bottom edge
+\path let \p1=(e1c.south), \p2=(e2c.south), \p3=(e3c.south) in coordinate (bot) at (0pt,{min(\y1,\y2,\y3)-5pt});
+\begin{scope}[on background layer]
+  \foreach \k in {0,1,2} {\fill[panel, rounded corners=3pt] ({\k*(\pw+\pg)},0pt) rectangle ({\k*(\pw+\pg)+\pw},0pt |- bot);}
+\end{scope}
+\node[anchor=north west, inner sep=0pt, font=\afignote, text=ink2, align=left] at ([yshift=-6pt]bot)
+  {\iconmodel{draw=expr, fill=expr} the agent whose EMA SI is given\quad \iconmodel{draw=ink3, fill=ink3} its partner, another participant's agent\quad {\color{expr}\textbf{bold}}: suicide mention\quad {\color{ink3}[\ldots]}: text omitted};
+\end{tikzpicture}
+\end{document}

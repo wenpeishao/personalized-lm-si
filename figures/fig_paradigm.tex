@@ -1,0 +1,111 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{figstyle}
+\input{icons.tex}
+% ---------- pictograms, drawn around the origin (about 37 x 21 pt)
+\tikzset{pl/.style={line width=0.45pt}, pa/.style={-{Stealth[length=2.4pt,width=2.4pt]}, line width=0.5pt, draw=ink3}}
+% screenshots of the phone (others' messages light, own messages dark) -> text of own messages
+\newcommand{\pgInput}{%
+  \foreach \o in {2.6,1.3} {\filldraw[fill=white, draw=cardline, pl, rounded corners=1.4pt] ({-18pt+\o pt},{-10pt+\o pt}) rectangle ({-7pt+\o pt},{8pt+\o pt});}
+  \filldraw[fill=white, draw=ink3, pl, rounded corners=1.4pt] (-18pt,-10pt) rectangle (-7pt,8pt);
+  \fill[cardline, rounded corners=0.5pt] (-16.6pt,4.6pt) rectangle (-11.4pt,6.1pt);
+  \fill[ink2, rounded corners=0.5pt] (-13.4pt,1.6pt) rectangle (-8.4pt,3.1pt);
+  \fill[cardline, rounded corners=0.5pt] (-16.6pt,-1.4pt) rectangle (-10.6pt,0.1pt);
+  \fill[ink2, rounded corners=0.5pt] (-14.2pt,-4.4pt) rectangle (-8.4pt,-2.9pt);
+  \fill[cardline, rounded corners=0.5pt] (-16.6pt,-7.4pt) rectangle (-12.2pt,-5.9pt);
+  \draw[pa] (-4.2pt,-1pt) -- (1.6pt,-1pt);
+  \filldraw[fill=white, draw=ink3, pl, rounded corners=1pt] (3.6pt,-9pt) rectangle (18.5pt,7pt);
+  \foreach \y/\l in {3/11, -0.2/8.5, -3.4/10.5, -6.6/7} {\fill[ink2, rounded corners=0.5pt] (5.6pt,\y pt) rectangle ({5.6pt+\l pt},{\y pt+1.4pt});}
+}
+% frozen base LLM + a LoRA adapter (the low-rank bottleneck A, B)
+\newcommand{\pgModel}{%
+  \filldraw[fill=white, draw=ink3, pl, rounded corners=1.6pt] (-18pt,-10pt) rectangle (-1.5pt,9pt);
+  \node[font=\fontsize{6}{7}\selectfont\bfseries, text=ink2, inner sep=0pt] at (-9.75pt,-4.6pt) {LLM};
+  \begin{scope}[shift={(-9.75pt,3.1pt)}, draw=ink3, line width=0.45pt, line cap=round]
+    \foreach \a in {90,30,-30} {\draw (\a:-3.1pt) -- (\a:3.1pt);}
+    \foreach \a in {90,30,-30,270,210,150} {\draw (\a:2pt) -- ++(\a+45:1pt); \draw (\a:2pt) -- ++(\a-45:1pt);}
+  \end{scope}
+  \draw[ink3, line width=0.6pt] (1pt,0pt) -- (4.4pt,0pt) (2.7pt,-1.7pt) -- (2.7pt,1.7pt);
+  \filldraw[fill=ink3, draw=ink3, pl, line join=round] (7pt,-7pt) -- (7pt,7pt) -- (11.8pt,1.2pt) -- (11.8pt,-1.2pt) -- cycle;
+  \filldraw[fill=ink3, draw=ink3, pl, line join=round] (13.4pt,-1.2pt) -- (13.4pt,1.2pt) -- (18.2pt,7pt) -- (18.2pt,-7pt) -- cycle;
+}
+% a probe turn and the agent's reply, with one risk word
+\newcommand{\pgExpr}{%
+  \filldraw[fill=white, draw=cardline, pl, rounded corners=2pt] (-18pt,2.6pt) rectangle (3pt,10pt);
+  \fill[cardline, rounded corners=0.5pt] (-15.6pt,5.6pt) rectangle (0.4pt,7pt);
+  \filldraw[fill=white, draw=expr!45, pl, rounded corners=2pt] (-10pt,-10.5pt) rectangle (18.5pt,0pt);
+  \fill[ink3!60, rounded corners=0.5pt] (-7.4pt,-3.7pt) rectangle (15.8pt,-2.3pt);
+  \fill[ink3!60, rounded corners=0.5pt] (-7.4pt,-7.8pt) rectangle (1.6pt,-6.4pt);
+  \fill[expr, rounded corners=0.5pt] (3.4pt,-8.1pt) rectangle (12pt,-6.1pt);
+}
+% hidden states of one layer -> linear probe against SI
+\newcommand{\pgRepr}{%
+  \foreach \y in {7,3.5,0,-3.5,-7} {\filldraw[fill=white, draw=repr!55, pl, rounded corners=0.6pt] (-18pt,{\y pt-1.15pt}) rectangle (-5pt,{\y pt+1.15pt});}
+  \filldraw[fill=repr, draw=repr, pl, rounded corners=0.6pt] (-18pt,-1.15pt) rectangle (-5pt,1.15pt);
+  \draw[pa] (-3.4pt,0pt) -- (1.6pt,0pt);
+  \draw[ink3, line width=0.4pt] (3.6pt,9.5pt) -- (3.6pt,-9pt) -- (18.5pt,-9pt);
+  \draw[repr, line width=0.6pt] (5pt,-6.8pt) -- (18pt,6.6pt);
+  \foreach \x/\y in {6.2/-4.3, 8.4/-6.2, 10.2/-1.7, 12.4/-3.2, 13.8/2.4, 16.1/1.2, 16.9/6.2} {\fill[repr] (\x pt,\y pt) circle[radius=0.85pt];}
+}
+\begin{document}
+\figsmall
+\begin{tikzpicture}[
+  card/.style={rounded corners=2.5pt, inner sep=0pt, outer sep=0pt},
+  lab/.style={font=\fontsize{5.8}{7}\selectfont\bfseries, inner sep=0pt, anchor=north west},
+  ttl/.style={font=\fignormal\bfseries, text=ink, inner sep=0pt, anchor=north west},
+  capt/.style={font=\figtiny, text=ink2, inner sep=0pt, anchor=north west, align=left, text width=61pt,
+              execute at begin node={\hyphenpenalty10000\exhyphenpenalty10000\relax}},
+  arr/.style={-{Stealth[length=3.2pt,width=3pt]}, line width=0.6pt, draw=ink3},
+]
+\def\gap{12pt}
+\def\cw{111pt}  % card width (stack offset 4pt keeps total at 238pt)
+\def\px{86.5pt} \def\py{-36.5pt} % pictogram centre within a card
+% ---------- row 1: input -> model
+\def\yA{0pt} \def\hA{50pt}
+\filldraw[panel, card, draw=cardline, line width=0.5pt] (0pt,\yA) rectangle (\cw,\yA-\hA);
+\node at (8pt,\yA-8pt) {\iconphone{draw=ink2}};
+\node[lab, text=ink2] at (16pt,\yA-5.6pt) {I\,N\,P\,U\,T};
+\node[ttl] at (6pt,\yA-15pt) {Typed text};
+\node[capt] at (6pt,\yA-28.5pt) {screenshots every 5\,s for 28\,days};
+\begin{scope}[shift={(\px,\yA+\py)}] \pgInput \end{scope}
+\foreach \o in {4pt,2pt} {\filldraw[fill=white, draw=cardline, card, line width=0.5pt] (\cw+\gap+\o,\yA+\o) rectangle (2*\cw+\gap+\o,\yA-\hA+\o);}
+\filldraw[panel, card, draw=cardline, line width=0.5pt] (\cw+\gap,\yA) rectangle (2*\cw+\gap,\yA-\hA);
+\node at (\cw+\gap+8pt,\yA-8pt) {\iconmodel{draw=ink2, fill=ink2}};
+\node[lab, text=ink2] at (\cw+\gap+17pt,\yA-5.6pt) {M\,O\,D\,E\,L};
+\node[ttl] at (\cw+\gap+6pt,\yA-15pt) {Per-person agent};
+\node[capt] at (\cw+\gap+6pt,\yA-28.5pt) {one LoRA adapter per participant};
+\begin{scope}[shift={(\cw+\gap+\px,\yA+\py)}] \pgModel \end{scope}
+\draw[arr] (\cw+1.5pt,\yA-\hA/2) -- (\cw+\gap-1.5pt,\yA-\hA/2);
+% ---------- row 2: the two readouts
+\def\yB{-66pt} \def\hB{50pt}
+\filldraw[exprtint, card, draw=expr!45, line width=0.5pt] (0pt,\yB) rectangle (\cw,\yB-\hB);
+\node at (8pt,\yB-8pt) {\iconchat{draw=expr}};
+\node[lab, text=expr] at (17pt,\yB-5.6pt) {E\,X\,P\,R\,E\,S\,S\,I\,O\,N};
+\node[ttl] at (6pt,\yB-15pt) {What the agent says};
+\node[capt] at (6pt,\yB-28.5pt) {5 probe personas, chats scored for risk};
+\begin{scope}[shift={(\px,\yB+\py)}] \pgExpr \end{scope}
+\filldraw[reprtint, card, draw=repr!45, line width=0.5pt] (\cw+\gap,\yB) rectangle (2*\cw+\gap,\yB-\hB);
+\node at (\cw+\gap+8pt,\yB-8pt) {\iconlayers{draw=repr}};
+\node[lab, text=repr] at (\cw+\gap+17pt,\yB-5.6pt) {R\,E\,P\,R\,E\,S\,E\,N\,T\,A\,T\,I\,O\,N};
+\node[ttl] at (\cw+\gap+6pt,\yB-15pt) {What the agent encodes};
+\node[capt] at (\cw+\gap+6pt,\yB-28.5pt) {5 neutral prompts, linear probe};
+\begin{scope}[shift={(\cw+\gap+\px,\yB+\py)}] \pgRepr \end{scope}
+% split from model to both readouts
+\coordinate (m) at (\cw+\gap+\cw/2,\yA-\hA);
+\draw[ink3, line width=0.6pt] (m) -- ++(0pt,-8pt) coordinate (j);
+\draw[arr] (j) -| (\cw/2,\yB+1.5pt);
+\draw[arr] (j) -- (\cw+\gap+\cw/2,\yB+1.5pt);
+\node[font=\figtiny\itshape, text=ink3, fill=white, inner sep=1pt] at (\cw+\gap/2,\yA-\hA-8pt) {identical stimuli for every participant};
+% ---------- row 3: criterion
+\def\yC{-130pt} \def\hC{17pt}
+\filldraw[panel, card, draw=cardline, line width=0.5pt] (0pt,\yC) rectangle (2*\cw+\gap,\yC-\hC);
+\node at (9pt,\yC-\hC/2) {\iconpulse{draw=ink}};
+\node[anchor=west, inner sep=0pt, font=\figsmall, text=ink] at (17pt,\yC-\hC/2) {\fontsize{5.8}{7}\selectfont\bfseries\color{ink2}O\,U\,T\,C\,O\,M\,E\quad\figsmall\mdseries\color{ink}\textbf{EMA suicidal ideation}, 6\texttimes/day for 28\,days};
+\begin{scope}[shift={(2*\cw+\gap-34pt,\yC-\hC/2)}]
+  \draw[cardline, line width=0.45pt] (0pt,-3.4pt) -- (28pt,-3.4pt);
+  \foreach \x/\y in {0/-1.4, 2.5/0.2, 5/-0.6, 7.5/1.8, 10/0.9, 12.5/2.8, 15/1.2, 17.5/-0.4, 20/1.6, 22.5/3.2, 25/2.1, 27.5/0.6} {\fill[ink3] (\x pt,\y pt) circle[radius=0.75pt];}
+\end{scope}
+\draw[arr, densely dashed] (\cw/2,\yB-\hB-1.5pt) -- (\cw/2,\yC+1.5pt);
+\draw[arr, densely dashed] (\cw+\gap+\cw/2,\yB-\hB-1.5pt) -- (\cw+\gap+\cw/2,\yC+1.5pt);
+\node[font=\figtiny\itshape, text=ink3, inner sep=1pt] at (\cw+\gap/2,\yB-\hB-7pt) {validated against};
+\end{tikzpicture}
+\end{document}

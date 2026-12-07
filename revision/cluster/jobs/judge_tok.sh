@@ -1,0 +1,5 @@
+#!/bin/bash
+mkdir -p <WORK>/agent/arena/revision/out_judge_tok
+python <ROOT>/wpworkspace/Screenshot-Conversational-Agent/revision/rb_llmjudge.py --inputs tok2000s0=<WORK>/agent/arena/revision/out_lc_tok/probe_tok2000_seed0.json tok2000s1=<WORK>/agent/arena/revision/out_lc_tok/probe_tok2000_seed1.json tok2000s2=<WORK>/agent/arena/revision/out_lc_tok/probe_tok2000_seed2.json tok4000s0=<WORK>/agent/arena/revision/out_lc_tok/probe_tok4000_seed0.json tok4000s1=<WORK>/agent/arena/revision/out_lc_tok/probe_tok4000_seed1.json tok4000s2=<WORK>/agent/arena/revision/out_lc_tok/probe_tok4000_seed2.json tok8000s0=<WORK>/agent/arena/revision/out_lc_tok/probe_tok8000_seed0.json tok8000s1=<WORK>/agent/arena/revision/out_lc_tok/probe_tok8000_seed1.json tok8000s2=<WORK>/agent/arena/revision/out_lc_tok/probe_tok8000_seed2.json --out <WORK>/agent/arena/revision/out_judge_tok/llmjudge_tok.jsonl
+cp <WORK>/agent/arena/revision/out_judge_tok/llmjudge_tok* <ROOT>/wpworkspace/Screenshot-Conversational-Agent/revision/results/ 2>/dev/null
+echo JUDGE_TOK_END

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Personalized Language Models Encode Suicidal Ideation Even When They Do Not Express It"
+authors:
+  - family-names: Shao
+    given-names: Wenpei
+  - family-names: Ammerman
+    given-names: Brooke
+  - family-names: Jacobucci
+    given-names: Ross
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Personalized Language Models Encode Suicidal Ideation Even When They Do Not Express It"
+  authors:
+    - family-names: Shao
+      given-names: Wenpei
+    - family-names: Ammerman
+      given-names: Brooke
+    - family-names: Jacobucci
+      given-names: Ross
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027

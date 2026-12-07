@@ -1,0 +1,15 @@
+# Decoding and statistics (CPU)
+numpy
+scipy
+pandas
+scikit-learn
+statsmodels
+# Training, generation and activation extraction (GPU)
+torch
+transformers
+peft
+safetensors
+# Local LLM judge (revision/rb_llmjudge.py)
+vllm
+# Plots in a few analysis scripts
+matplotlib

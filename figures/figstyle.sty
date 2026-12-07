@@ -1,0 +1,56 @@
+% Shared style for the camera-ready figures (compiled externally, imported as PDF).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{figstyle}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{newtxtext}      % same text faces as aaai2027.sty
+\RequirePackage{helvet}
+\renewcommand{\familydefault}{\sfdefault} % figure text in Helvetica
+\RequirePackage[helvet]{sfmath}
+\RequirePackage{textcomp}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.misc,decorations.pathreplacing}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+% ---- palette: red = expression, blue = representation
+\definecolor{expr}{HTML}{C5050C}
+\definecolor{exprtint}{HTML}{FBECEC}
+\definecolor{repr}{HTML}{006992}
+\definecolor{reprtint}{HTML}{E6F0F4}
+\definecolor{ink}{HTML}{202020}
+\definecolor{ink2}{HTML}{5F6368}
+\definecolor{ink3}{HTML}{8C8C8C}
+\definecolor{rule}{HTML}{B5B5B5}
+\definecolor{gridc}{HTML}{E9E9E9}
+\definecolor{panel}{HTML}{F4F5F6}
+\definecolor{cardline}{HTML}{D5D8DC}
+% model identity (Okabe-Ito, validated for CVD with direct labels)
+\definecolor{mqwen3}{HTML}{0072B2}
+\definecolor{mllama}{HTML}{C98500}
+\definecolor{mq25b}{HTML}{CC79A7}
+\definecolor{mq25i}{HTML}{009E73}
+\definecolor{mgemma}{HTML}{CC79A7}
+% ---- type sizes
+\newcommand{\figtiny}{\fontsize{6.5}{7.5}\selectfont}
+\newcommand{\figsmall}{\fontsize{7}{8.2}\selectfont}
+\newcommand{\fignormal}{\fontsize{7.5}{9}\selectfont}
+\newcommand{\figlarge}{\fontsize{8}{9.6}\selectfont}
+% ---- axis defaults
+\pgfplotsset{
+  paperaxis/.style={
+    scale only axis,
+    axis line style={draw=rule, line width=0.45pt},
+    tick style={draw=rule, line width=0.45pt},
+    major tick length=2.2pt,
+    tick align=outside,
+    tick label style={font=\figsmall, color=ink2},
+    label style={font=\fignormal, color=ink},
+    every axis title/.style={font=\figlarge\bfseries, color=ink, at={(0,1)}, anchor=south west, inner sep=0pt, yshift=4pt},
+    grid style={draw=gridc, line width=0.35pt},
+    legend style={font=\figsmall, draw=none, fill=none, text=ink},
+    legend cell align=left,
+    /pgf/number format/.cd, fixed, skip 0.=true, use period,
+  },
+}
+\AtBeginDocument{\frenchspacing}
+\endinput

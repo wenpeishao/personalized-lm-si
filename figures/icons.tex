@@ -1,0 +1,25 @@
+% Small line icons (about 10pt), drawn in the current color. Usage: \iconX{<color>}
+\newcommand{\iconphone}[1]{\tikz[baseline=-0.4ex, line width=0.55pt, #1]{
+  \draw[rounded corners=1.1pt] (-2.6pt,-4.4pt) rectangle (2.6pt,4.4pt);
+  \draw (-1.3pt,1.9pt) -- (1.3pt,1.9pt); \draw (-1.3pt,0.3pt) -- (1.3pt,0.3pt); \draw (-1.3pt,-1.3pt) -- (0.4pt,-1.3pt);}}
+\newcommand{\iconmodel}[1]{\tikz[baseline=-0.4ex, line width=0.55pt, #1]{
+  \draw (-1pt,2.3pt) circle[radius=2.0pt];
+  \draw (-5pt,-4.4pt) .. controls (-5pt,0.2pt) and (3pt,0.2pt) .. (3pt,-4.4pt);
+  \fill[rounded corners=0.5pt] (2.2pt,-0.6pt) rectangle (5.2pt,-3.6pt);}}
+\newcommand{\iconchat}[1]{\tikz[baseline=-0.4ex, line width=0.55pt, #1]{
+  \draw[rounded corners=1.3pt] (-4.6pt,-0.6pt) rectangle (1.6pt,3.9pt);
+  \draw (-3.4pt,-0.6pt) -- (-3.9pt,-2.2pt) -- (-2.0pt,-0.6pt);
+  \draw[rounded corners=1.3pt] (-0.6pt,-4.2pt) rectangle (4.8pt,-1.4pt);}}
+\newcommand{\iconlayers}[1]{\tikz[baseline=-0.4ex, line width=0.55pt, #1]{
+  \foreach \y in {-2.6,0,2.6} {\draw[fill=white] (-4.4pt,\y pt) -- (0pt,\y pt+1.6pt) -- (4.4pt,\y pt) -- (0pt,\y pt-1.6pt) -- cycle;}}}
+\newcommand{\iconpulse}[1]{\tikz[baseline=-0.4ex, line width=0.6pt, line join=round, #1]{
+  \draw (-4.8pt,0pt) -- (-2.2pt,0pt) -- (-1.1pt,2.8pt) -- (0.6pt,-3.2pt) -- (1.8pt,0pt) -- (4.8pt,0pt);}}
+\newcommand{\iconperson}[1]{\tikz[baseline=-0.5ex, line width=0.55pt, #1]{
+  \draw (0pt,0pt) circle[radius=5.2pt];
+  \draw (0pt,1.5pt) circle[radius=1.5pt];
+  \draw (-2.9pt,-3.4pt) .. controls (-2.7pt,-0.6pt) and (2.7pt,-0.6pt) .. (2.9pt,-3.4pt);}}
+\newcommand{\iconagent}[1]{\tikz[baseline=-0.5ex, line width=0.55pt, #1]{
+  \draw[rounded corners=1.6pt] (-4.6pt,-3.6pt) rectangle (4.6pt,3.6pt);
+  \fill (-1.8pt,0.5pt) circle[radius=0.9pt]; \fill (1.8pt,0.5pt) circle[radius=0.9pt];
+  \draw (-1.4pt,-1.8pt) -- (1.4pt,-1.8pt);
+  \draw (0pt,3.6pt) -- (0pt,5.2pt); \fill (0pt,5.6pt) circle[radius=0.7pt];}}
